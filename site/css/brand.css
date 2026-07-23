@@ -1187,6 +1187,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 120px; }
     position: relative; margin-bottom: 0; min-height: 0; padding: 28px 24px;
     box-shadow: none;
   }
+  /* position стає relative (потрібно для бейджа-іконки), але тоді оживають
+     десктопні sticky-зсуви top: 108–284px (секція 17): кожна картка з'їжджає
+     вниз, а останні (Гарантія 15 років / Гарантія 1 рік) виїжджають за межі
+     секції під відгуки й обрізаються. Скидаємо top для всіх карток. */
+  .advantage-section .split-step-item:nth-child(n) { top: auto; }
+  /* Відступ «кнопка → перша картка» був завеликий (grid-row-gap 50px + зсув
+     top першої картки). Після скидання top лишається зменшити сам gap. */
+  .advantage-section .grid-split-step { row-gap: 22px; }
 
   /* каруселька відгуків — одна картка на екран (керування стрілками/крапками) */
   .review-track .review-card { flex: 0 0 100%; }
@@ -1229,6 +1237,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 120px; }
   .menu-button { justify-self: end; }   /* інакше розтягується на всю колонку */
   .right-nav-white { display: none; }   /* CTA переїжджає в мобільне меню */
   .nav-mobile-cta { display: inline-block; margin-top: 14px; }
+
+  /* Відкрите мобільне меню мусить мати суцільне тло ЗАВЖДИ. На прокрутці
+     правило секції 4 (.navbar-white.scrolled .nav-menu-white) робить смугу
+     прозорою — доречно для десктопної «пігулки», але відкрите мобільне меню
+     тоді лягає прямо на контент сторінки без фону. Повертаємо тло + тінь. */
+  .nav-menu-white[data-nav-menu-open],
+  .navbar-white.scrolled .nav-menu-white[data-nav-menu-open] {
+    background-color: var(--tm-sand);
+    box-shadow: 0 16px 34px rgba(12,12,12,.18);
+    border-radius: 0 0 var(--border-radius--border-radius) var(--border-radius--border-radius);
+  }
 }
 
 /* --- 19. Вміщення меню у «пігулку» --------------------------------------
@@ -1263,7 +1282,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 120px; }
   .navbar-white { top: 16px; }
   .container.nav-container { padding-left: 16px; padding-right: 16px; }
   .logo { height: 42px; }
-  .menu-button { padding: 12px; }
+  /* Бургер був замалий (шаблонні 24px). Збільшуємо саму іконку й ціль дотику. */
+  .menu-button { padding: 10px 8px; }
+  .menu-button .w-icon-nav-menu { font-size: 36px; line-height: 1; color: #fff; }
+  /* На прокрученій піщаній смузі — темний, як логотип і телефон (інакше білий
+     бургер зникає на світлому тлі). */
+  .navbar-white.scrolled .menu-button .w-icon-nav-menu { color: var(--tm-black); }
 
   /* Опис hero — дрібніший шрифт (крапку прибрано в HTML) */
   .hero-description { font-size: 15px; line-height: 1.5; }
